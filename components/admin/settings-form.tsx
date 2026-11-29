@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { keepValues } from "@/lib/keep-form";
 import { updateSettings } from "@/lib/actions/settings";
 import type { SettingsMap } from "@/lib/settings";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,7 @@ export function SettingsForm({ defaultValues }: { defaultValues: SettingsMap }) 
   const [state, formAction, pending] = useActionState(updateSettings, undefined);
 
   return (
-    <form action={formAction} className="space-y-6">
+    <form onSubmit={keepValues(formAction)} className="space-y-6">
       <section className="box space-y-4 p-4">
         <h3 className="text-lg">Info rekening transfer</h3>
         <div className="space-y-2">

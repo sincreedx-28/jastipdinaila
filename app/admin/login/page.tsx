@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useActionState } from "react";
+import { keepValues } from "@/lib/keep-form";
 import { signIn } from "@/lib/actions/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,7 +26,7 @@ export default function AdminLoginPage() {
           <h1 className="text-2xl">Kelola toko</h1>
           <p className="text-sm text-muted-foreground">Masuk dengan email &amp; password admin.</p>
         </div>
-        <form action={action} className="space-y-4">
+        <form onSubmit={keepValues(action)} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
             <Input id="email" name="email" type="email" required autoComplete="email" />

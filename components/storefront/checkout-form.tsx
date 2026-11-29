@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
+import { keepValues } from "@/lib/keep-form";
 import { useRouter } from "next/navigation";
 import { useCartStore } from "@/lib/store/cart";
 import { createOrder } from "@/lib/actions/orders";
@@ -97,7 +98,7 @@ export function CheckoutForm({
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8">
       <h1 className="mb-4 text-xl font-semibold">Checkout</h1>
 
-      <form action={formAction} className="space-y-6">
+      <form onSubmit={keepValues(formAction)} className="space-y-6">
         <input type="hidden" name="cart" value={JSON.stringify(items)} />
         <input type="hidden" name="rajaongkirDestinationId" value={destination?.id ?? ""} />
         <input type="hidden" name="shippingDistrict" value={destination?.district ?? ""} />

@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useMemo, useState } from "react";
+import { useActionState, useEffect, useMemo, useRef, useState } from "react";
+import { keepValues } from "@/lib/keep-form";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -88,6 +89,11 @@ export function ProductForm({
   categoryOptions?: { groups: CategoryOption[]; categories: CategoryOption[] };
 }) {
   const [state, formAction, pending] = useActionState(action, undefined);
+  // Show the problem right away; everything typed stays in the form.
+  const errorRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (state?.error) errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [state]);
   const [type, setType] = useState<"READY" | "PO">(
     defaultValues?.type ?? (defaultBatch ? "PO" : "READY")
   );
@@ -104,7 +110,7 @@ export function ProductForm({
   }, [categoryOptions, group]);
 
   return (
-    <form action={formAction} className="max-w-2xl space-y-5">
+    <form onSubmit={keepValues(formAction)} className="max-w-2xl space-y-5">
       <Field label="Nama produk" htmlFor="name">
         <Input
           id="name"
@@ -283,7 +289,11 @@ export function ProductForm({
         </div>
       </Field>
 
-      {state?.error && <p className="soft-note text-destructive!">{state.error}</p>}
+      {state?.error && (
+        <p ref={errorRef} role="alert" className="soft-note text-destructive!">
+          {state.error} Data lain yang sudah diisi tetap ada, tinggal lengkapi lalu simpan lagi.
+        </p>
+      )}
 
       <div className="flex flex-wrap gap-2">
         <Button type="submit" disabled={pending || shrinking}>
