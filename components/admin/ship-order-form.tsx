@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { keepValues } from "@/lib/keep-form";
 import { shipOrder } from "@/lib/actions/order-management";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,7 +12,7 @@ export function ShipOrderForm({ orderId }: { orderId: string }) {
   const [state, formAction, pending] = useActionState(action, undefined);
 
   return (
-    <form action={formAction} className="space-y-2">
+    <form onSubmit={keepValues(formAction)} className="space-y-2">
       <Label htmlFor="resiNumber">Nomor Resi</Label>
       <div className="flex gap-2">
         <Input id="resiNumber" name="resiNumber" required placeholder="Nomor resi kurir" />
